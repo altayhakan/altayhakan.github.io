@@ -7,6 +7,7 @@ Bu site tek sayfalık bir portfolyodur (Türkçe). Bölümlere aşağıdaki bağ
 ## Bölümler
 
 - [Hakkımda](https://hakanaltay.net/#hakkimda): Kısa biyografi. Marmara Üniversitesi (lisans, 2017), Van Yüzüncü Yıl Üniversitesi (yüksek lisans, 2025).
+- [Çalıştay · İyilik okulda nasıl desteklenir?](https://hakanaltay.net/blog#calistay): MEB Karakter Güçleri Temelli Okul İklimini Geliştirme Projesi Etkinlik Hazırlama Çalıştayı, 21–23 Aralık 2026, Adile Sultan Kasrı (İstanbul). Hakan Altay çalışma ekibinde, Güven masasında yer aldı.
 - [İlham ve Anılar](https://hakanaltay.net/blog#anilar): Doğan Cüceloğlu ve öğrenme zinciri üzerine kişisel anılar.
 - [Blog · Sahadan Notlar](https://hakanaltay.net/blog): Türkiye Yüzyılı Maarif Modeli formatörlüğü, Tuşba Buluşmaları, TÜBİTAK 4008 dijital kitapları (Dijitakım 2025), tişört ve oyun kodlama atölyeleri ve SSCI Q1 makalesine veri katkısı.
 - [Oyun](https://hakanaltay.net/#projeler): Tuşpa: Van Gölü'nün Kayıp Hafızası (eğitsel oyun).
