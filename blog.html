@@ -2690,6 +2690,17 @@ body { background: var(--surface-muted, #e9e0cf); }
   .cal__srct { font-size: 17px; }
 }
 @media print { .cal__ph { transform: none; box-shadow: none; } }
+/* v152 · büyütme penceresinde yakınlaştırma */
+.lb__stage, .lb__view { touch-action: none; }
+.lb { grid-template-columns: minmax(0, 1fr); }
+.lb__foot { min-width: 0; }
+.lb__dot { flex-shrink: 1; min-width: 0; }
+.lb__img { transform-origin: 50% 50%; will-change: auto; }
+.lb__img--anim { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
+.lb--zoom .lb__img { cursor: grab; box-shadow: none; position: relative; z-index: 2; }
+.lb--zoom .lb__view { overflow: hidden; }
+.lb--zoom .lb__cap, .lb--zoom .lb__nav, .lb--zoom .lb__foot { opacity: 0; pointer-events: none; transition: opacity .2s; }
+@media (hover: hover) and (pointer: fine) { .lb__img { cursor: zoom-in; } .lb--zoom .lb__img { cursor: grab; } }
 </style>
 </head>
 <body>
@@ -4295,7 +4306,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Fotoğraf galerisi');
   lb.innerHTML =
     '<div class="lb__bg"></div>' +
-    '<div class="lb__bar"><p class="lb__group"></p><p class="lb__hint">← → ile gezin · Esc ile kapatın</p><p class="lb__count" aria-live="polite"></p>' +
+    '<div class="lb__bar"><p class="lb__group"></p><p class="lb__hint">← → ile gezin · çift tıklayıp yakınlaştırın · Esc ile kapatın</p><p class="lb__count" aria-live="polite"></p>' +
       '<button class="lb__btn lb__x" type="button" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
     '<div class="lb__stage">' +
       '<button class="lb__btn lb__nav lb__prev" type="button" aria-label="Önceki fotoğraf"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>' +
@@ -4309,6 +4320,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   var list = [], idx = 0, opener = null, busy = false;
 
   function render(i) {
+    zReset();
     var slot = list[i], name = slot.getAttribute('data-photo'), cap = caption(slot);
     var contain = slot.getAttribute('data-photo-fit') === 'contain';
     var ar = contain ? '3 / 4' : (slot.classList.contains('spark__ph') ? '1 / 1' : '4 / 5');
@@ -4359,6 +4371,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   }
   function close() {
     if (!lb.classList.contains('is-open')) return;
+    zReset();
     lb.classList.remove('is-open'); fig.classList.remove('is-shown');
     document.documentElement.classList.remove('lb-open'); document.body.style.paddingRight = '';
     if (opener) opener.focus({ preventScroll: true });
@@ -4382,7 +4395,7 @@ html.lb-open, html.lb-open body { overflow: hidden; }
   $('.lb__prev').addEventListener('click', function () { go(idx - 1); });
   $('.lb__next').addEventListener('click', function () { go(idx + 1); });
   var dragT = 0;
-  lb.addEventListener('click', function (e) { if (Date.now() - dragT < 350) return; if (e.target === view || e.target.classList.contains('lb__stage') || e.target.classList.contains('lb__bg')) close(); });
+  lb.addEventListener('click', function (e) { if (Date.now() - dragT < 350 || (typeof Z !== 'undefined' && Z.s > 1)) return; if (e.target === view || e.target.classList.contains('lb__stage') || e.target.classList.contains('lb__bg')) close(); });
   document.addEventListener('keydown', function (e) {
     if (!lb.classList.contains('is-open')) return;
     if (e.key === 'Escape') { e.preventDefault(); close(); }
@@ -4397,14 +4410,84 @@ html.lb-open, html.lb-open body { overflow: hidden; }
     }
   });
 
+  /* v152 · Yakınlaştırma: telefonda iki parmakla sıkıştırıp açma, çift dokunuş ve büyütülmüş görselde sürükleme;
+     masaüstünde çift tıklama ya da Ctrl/⌘ + tekerlek. Büyütülmüşken kaydırma (önceki/sonraki) çalışmaz. */
+  var Z = { s: 1, x: 0, y: 0, n: 0 }, zp = {}, zg = null, zTap = { t: 0, x: 0, y: 0 }, ZMAX = 5;
+  function zImg() { return fig.querySelector('.lb__img'); }
+  function zApply(anim) {
+    var im = zImg(); if (!im) return;
+    var w = im.offsetWidth, h = im.offsetHeight, vr = view.getBoundingClientRect();
+    var mx = Math.max(0, (w * Z.s - vr.width) / 2), my = Math.max(0, (h * Z.s - vr.height) / 2);
+    if (Z.s <= 1) { Z.s = 1; Z.x = 0; Z.y = 0; } else { Z.x = Math.max(-mx, Math.min(mx, Z.x)); Z.y = Math.max(-my, Math.min(my, Z.y)); }
+    im.classList.toggle('lb__img--anim', !!anim);
+    im.style.transform = Z.s > 1 ? 'translate3d(' + Z.x + 'px,' + Z.y + 'px,0) scale(' + Z.s + ')' : '';
+    lb.classList.toggle('lb--zoom', Z.s > 1);
+  }
+  function zReset() { Z.s = 1; Z.x = 0; Z.y = 0; zg = null; zp = {}; Z.n = 0; zApply(false); }
+  function zCenter() { var im = zImg(), r = im.getBoundingClientRect(); return { x: r.left + r.width / 2 - Z.x, y: r.top + r.height / 2 - Z.y }; }
+  function zTo(s, qx, qy, anim) {   // (qx, qy) ekrandaki noktası parmağın altında kalır
+    var c = zCenter(), k = s / Z.s;
+    Z.x = qx - c.x - k * (qx - c.x - Z.x); Z.y = qy - c.y - k * (qy - c.y - Z.y); Z.s = s; zApply(anim);
+  }
+  function zPts() { return Object.keys(zp).map(function (k) { return zp[k]; }); }
+  view.addEventListener('pointerdown', function (e) {
+    if (!zImg() || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    zp[e.pointerId] = { x: e.clientX, y: e.clientY }; Z.n = zPts().length;
+    var p = zPts();
+    if (Z.n === 2) {
+      var c = zCenter();
+      zg = { d: Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y) || 1, mx: (p[0].x + p[1].x) / 2, my: (p[0].y + p[1].y) / 2, s: Z.s, x: Z.x, y: Z.y, cx: c.x, cy: c.y };
+    } else if (Z.n === 1 && Z.s > 1) zg = { pan: 1, px: e.clientX, py: e.clientY, x: Z.x, y: Z.y, moved: 0 };
+    if (Z.n > 1 || Z.s > 1) { try { view.setPointerCapture(e.pointerId); } catch (_) {} }
+  });
+  view.addEventListener('pointermove', function (e) {
+    if (!zp[e.pointerId]) return;
+    zp[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var p = zPts();
+    if (Z.n >= 2 && zg && zg.d && p.length >= 2) {
+      var d = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y), mx = (p[0].x + p[1].x) / 2, my = (p[0].y + p[1].y) / 2;
+      var s = Math.max(1, Math.min(ZMAX, zg.s * d / zg.d)), k = s / zg.s;
+      Z.s = s; Z.x = mx - zg.cx - k * (zg.mx - zg.cx - zg.x); Z.y = my - zg.cy - k * (zg.my - zg.cy - zg.y);
+      zApply(false); dragT = Date.now();
+    } else if (zg && zg.pan) {
+      Z.x = zg.x + e.clientX - zg.px; Z.y = zg.y + e.clientY - zg.py;
+      if (Math.abs(e.clientX - zg.px) + Math.abs(e.clientY - zg.py) > 6) { zg.moved = 1; dragT = Date.now(); }
+      zApply(false);
+    }
+  });
+  function zEnd(e) {
+    if (!zp[e.pointerId]) return;
+    delete zp[e.pointerId]; var was = Z.n; Z.n = zPts().length;
+    if (Z.n === 1 && was === 2 && Z.s > 1) { var q = zPts()[0]; zg = { pan: 1, px: q.x, py: q.y, x: Z.x, y: Z.y, moved: 1 }; return; }
+    if (Z.n === 0) {
+      var panned = zg && (zg.d || zg.moved); zg = null;
+      if (Z.s < 1.05) { Z.s = 1; zApply(true); }
+      if (e.type === 'pointerup' && e.pointerType !== 'mouse' && !panned && was === 1 && (Z.s > 1 || (e.target.closest && e.target.closest('.lb__img')))) {   // çift dokunuş
+        var now = Date.now();
+        if (now - zTap.t < 320 && Math.abs(e.clientX - zTap.x) < 30 && Math.abs(e.clientY - zTap.y) < 30) {
+          zTap.t = 0; dragT = now; zToggle(e.clientX, e.clientY);
+        } else zTap = { t: now, x: e.clientX, y: e.clientY };
+      }
+    }
+  }
+  function zToggle(x, y) { if (Z.s > 1) { Z.s = 1; zApply(true); } else zTo(2.5, x, y, true); }
+  view.addEventListener('pointerup', zEnd); view.addEventListener('pointercancel', zEnd);
+  view.addEventListener('dblclick', function (e) { if (!zImg() || (Z.s <= 1 && !e.target.closest('.lb__img')) || Date.now() - dragT < 300) return; e.preventDefault(); dragT = Date.now(); zToggle(e.clientX, e.clientY); });
+  view.addEventListener('wheel', function (e) {
+    if (!zImg() || !(e.ctrlKey || e.metaKey)) return;
+    e.preventDefault(); zTo(Math.max(1, Math.min(ZMAX, Z.s * Math.exp(-e.deltaY / 300))), e.clientX, e.clientY, false);
+  }, { passive: false });
+  addEventListener('resize', function () { if (Z.s > 1) zApply(false); });
+
   // Kaydırma (dokunmatik ve fare sürükleme): parmağı izler, 60 px'i geçince değiştirir
   var sx = 0, sy = 0, dx = 0, drag = false, pid = null;
   view.addEventListener('pointerdown', function (e) {
-    if (list.length < 2 || busy || (e.pointerType === 'mouse' && e.button !== 0)) return;
+    if (list.length < 2 || busy || Z.s > 1 || Z.n > 1 || (e.pointerType === 'mouse' && e.button !== 0)) return;
     drag = true; pid = e.pointerId; sx = e.clientX; sy = e.clientY; dx = 0;
   });
   view.addEventListener('pointermove', function (e) {
     if (!drag || e.pointerId !== pid) return;
+    if (Z.n > 1 || Z.s > 1) { drag = false; snapBack(); return; }
     dx = e.clientX - sx;
     if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(e.clientY - sy)) return;
     if (!fig.classList.contains('is-drag')) { fig.classList.add('is-drag'); try { view.setPointerCapture(pid); } catch (_) {} }
