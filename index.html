@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://formspree.io https://unpkg.com https://cdn.jsdelivr.net data: blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action https://formspree.io">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com https://formspree.io https://unpkg.com https://cdn.jsdelivr.net data: blob:; worker-src 'self' blob:; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action https://formspree.io">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 
@@ -3021,8 +3021,9 @@ a { text-decoration: none !important; }
     <button class="pv__x" type="button" data-pv-close aria-label="Pencereyi kapat">×</button>
     <p class="pv__k">Künye · Gizlilik</p>
     <h2 class="pv__t" id="pv-title">Gizlilik ve <em>Veri Politikası</em></h2>
-    <p>Bu site kişisel bir portfolyodur; ziyaretçileri izlemez, reklam veya analiz çerezi kullanmaz, hesap açtırmaz.</p>
+    <p>Bu site kişisel bir portfolyodur; reklam veya analiz çerezi kullanmaz, hesap açtırmaz.</p>
     <ul>
+      <li><strong>Ziyaret sayımı:</strong> Kaç kişinin hangi sayfaya baktığı, çerez kullanmayan <span lang="en">Cloudflare Web Analytics</span> ile toplu ve anonim olarak sayılır. Ad, e-posta veya sizi tanıtan bir kimlik toplanmaz.</li>
       <li><strong>Formdan gelen veriler:</strong> Mektup formuna yazdığınız ad, e-posta adresi ve mesaj yalnızca size yanıt verebilmem için kullanılır ve <span lang="en">Formspree</span> (form iletim hizmeti) aracılığıyla bana ulaştırılır.</li>
       <li><strong>Paylaşım:</strong> Bu bilgiler üçüncü kişilerle paylaşılmaz, satılmaz, bülten veya pazarlama amacıyla kullanılmaz.</li>
       <li><strong>Saklama ve silme:</strong> Yazışma sona erdiğinde mesajınız silinir. Verilerinizin silinmesini dilediğiniz zaman aynı form üzerinden isteyebilirsiniz.</li>
@@ -5979,5 +5980,6 @@ html:root .gv__sub { font-size: 16.5px !important; }
   if (window.matchMedia) { var m = matchMedia('print'); if (m.addEventListener) m.addEventListener('change', function (e) { if (e.matches) hazir(); }); }
 })();
 </script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "b60a121bc212425a8a4c42b237a5fa3a"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
