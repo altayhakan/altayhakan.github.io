@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <rect width="1024" height="1024" fill="#0b0b0c"/>
+  <!-- kitaptan yükselen kadran -->
+  <path d="M202 560 C182 330 330 150 512 150 C694 150 842 330 822 560" stroke="#f3ead7" stroke-width="44" stroke-linecap="round" fill="none"/>
+  <!-- saat 10: yelkovan 12'de, akrep 10'da -->
+  <path d="M512 590 L512 268" stroke="#d9a62e" stroke-width="44" stroke-linecap="round" fill="none"/>
+  <path d="M512 590 L346 476" stroke="#d9a62e" stroke-width="60" stroke-linecap="round" fill="none"/>
+  <!-- açık kitap -->
+  <path d="M494 700 C420 634 300 612 130 634 L130 846 C300 824 420 846 494 910 Z" fill="#f3ead7"/>
+  <path d="M530 700 C604 634 724 612 894 634 L894 846 C724 824 604 846 530 910 Z" fill="#f3ead7"/>
+</svg>

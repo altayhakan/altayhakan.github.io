@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Edebiyat Saati</title>
+<meta name="description" content="Her dakika bir cümle: Sabahattin Ali’nin eserlerinden seçilmiş edebiyat saati ve takvim yaprağı. Çevrimdışı çalışır.">
+<link rel="canonical" href="https://hakanaltay.net/edebiyat-saati/">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="simge-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="simge-180.png">
+<meta name="theme-color" content="#100c0a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Edebiyat Saati">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+@font-face { font-family: 'HA Serif'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(/assets/fonts/source-serif-4-latin-opsz-normal.woff2) format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: 'HA Serif'; font-style: normal; font-weight: 200 900; font-display: swap; src: url(/assets/fonts/source-serif-4-latin-ext-opsz-normal.woff2) format('woff2-variations'); unicode-range: U+0100-0130, U+0132-02BA; }
+@font-face { font-family: 'HA Serif'; font-style: italic; font-weight: 200 900; font-display: swap; src: url(/assets/fonts/source-serif-4-latin-opsz-italic.woff2) format('woff2-variations'); unicode-range: U+0000-00FF, U+0131, U+2000-206F; }
+@font-face { font-family: 'HA Serif'; font-style: italic; font-weight: 200 900; font-display: swap; src: url(/assets/fonts/source-serif-4-latin-ext-opsz-italic.woff2) format('woff2-variations'); unicode-range: U+0100-0130, U+0132-02BA; }
+:root { --zemin: #100c0a; --yazi: #f7efe4; --soluk: #a89c8d; --cizgi: #4b403a; --vurgu: #e7b98a; }
+:root.kagit { --zemin: #e9e0cf; --yazi: #1d1715; --soluk: #655850; --cizgi: #a2968a; --vurgu: #5e1a17; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body { height: 100%; overflow: hidden; background: var(--zemin); color: var(--yazi); }
+body { font-family: 'HA Serif', Georgia, serif; font-optical-sizing: auto; font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; transition: background-color .3s, color .3s; }
+main { position: fixed; top: 3vmin; right: 3vmin; bottom: 3vmin; left: 3vmin; top: max(3vmin, env(safe-area-inset-top)); right: max(3vmin, env(safe-area-inset-right)); bottom: max(3vmin, env(safe-area-inset-bottom)); left: max(3vmin, env(safe-area-inset-left)); cursor: pointer; }
+.saat { height: 100%; display: flex; flex-direction: column; padding: 3vmin 4.5vmin; border: 1px solid var(--cizgi); }
+.saat time { text-align: center; font-size: 6vmin; line-height: 1.2; color: var(--soluk); font-variant-numeric: tabular-nums lining-nums; }
+.alan { margin: 3vmin 0; flex: 1; min-height: 0; display: flex; align-items: flex-start; }
+.soz { width: 100%; font-weight: 400; line-height: 1.17; letter-spacing: -.005em; hyphens: none; }
+.soz b { font-weight: 700; color: var(--vurgu); }
+.kunye { border-top: 1px solid var(--cizgi); padding-top: 2.4vmin; line-height: 1.3; }
+.kunye i { display: block; font-size: 5.4vmin; }
+.kunye span { font-size: 4.8vmin; color: var(--soluk); }
+.yaprak { height: 100%; padding: 2.5vmin 3vmin; display: flex; flex-direction: column; font-size: calc(var(--k, 1) * 5.4vmin); line-height: 1.3; }
+.bas { display: flex; align-items: center; padding-bottom: 3vmin; border-bottom: 4px solid var(--yazi); }
+.bas strong { margin-right: 5vmin; font-size: 7.2em; font-weight: 700; line-height: .8; letter-spacing: -.03em; padding-top: .04em; }
+.bas b { display: block; font-size: 1.45em; line-height: 1.15; }
+.bas em { display: block; font-style: normal; font-size: 1.25em; line-height: 1.25; }
+.bas small { display: block; font-size: .8em; color: var(--soluk); margin-top: .3em; }
+.bloklar { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
+.bloklar small { display: block; font-size: .82em; color: var(--soluk); }
+.bloklar b { display: block; font-size: 1.6em; line-height: 1.12; margin-bottom: .1em; }
+@media (orientation: landscape) {
+  .yaprak { flex-direction: row; }
+  .bas { margin-right: 5vmin; padding: 0 5vmin 0 0; border-bottom: 0; border-right: 4px solid var(--yazi); }
+}
+nav { position: fixed; z-index: 2; left: 50%; bottom: calc(3vmin + env(safe-area-inset-bottom) + 10px); transform: translateX(-50%); display: flex; padding: 4px; border: 1px solid var(--cizgi); border-radius: 3px; background: var(--zemin); transition: opacity .25s, visibility .25s; }
+nav button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 2px; background: none; color: var(--yazi); font: 400 16px/1 'HA Serif', Georgia, serif; white-space: nowrap; cursor: pointer; }
+nav button:hover { color: var(--vurgu); }
+:focus-visible { outline: 2px solid var(--vurgu); outline-offset: 2px; }
+.sakin nav:not(:focus-within) { opacity: 0; visibility: hidden; }
+.gomulu nav { display: none; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <section class="saat" id="saat">
+    <time id="zaman"></time>
+    <div class="alan"><p class="soz" id="soz"></p></div>
+    <p class="kunye"><i id="kitap"></i><span>Sabahattin Ali</span></p>
+  </section>
+  <section class="yaprak" id="yaprak" hidden></section>
+</main>
+<nav aria-label="Saat düğmeleri">
+  <button type="button" id="cevir">Takvim</button>
+  <button type="button" id="renk">Kâğıt</button>
+  <button type="button" id="tam" hidden>Tam ekran</button>
+</nav>
+<script src="veri.js"></script>
+<script src="saat.js"></script>
+</body>
+</html>
