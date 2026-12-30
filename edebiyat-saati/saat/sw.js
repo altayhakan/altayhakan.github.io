@@ -1,5 +1,5 @@
 /* Edebiyat Saati çevrimdışı deposu. Dosyalar değişince sürümü artır. */
-const DEPO = 'edebiyat-saati-1';
+const DEPO = 'edebiyat-saati-2';
 const F = '/assets/fonts/source-serif-4-latin-';
 const DOSYALAR = ['./', 'veri.js', 'saat.js', 'manifest.webmanifest', 'simge-180.png', 'simge-192.png', 'simge-512.png',
   F + 'opsz-normal.woff2', F + 'ext-opsz-normal.woff2', F + 'opsz-italic.woff2', F + 'ext-opsz-italic.woff2'];

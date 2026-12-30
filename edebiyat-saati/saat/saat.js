@@ -6,12 +6,13 @@ const iki = n => String(n).padStart(2, '0');
 // Gün farkları UTC gece yarısından hesaplanır, yaz saati geçişi bozmaz
 const gunNo = (y, a, g) => Date.UTC(y, a - 1, g) / GUN_MS;
 
-/** [cümle, kitap, saat ifadesi?] */
+/** [cümle, kitap, yazar, saat ifadesi?]; içinde saat geçen cümle kendi dakikasında, ötekiler kalan dakikalarda döner. */
 function cumle(tarih) {
   const saat = iki(tarih.getHours()) + ':' + iki(tarih.getMinutes());
-  if (SAATLI[saat]) return SAATLI[saat];
-  const dakika = gunNo(tarih.getFullYear(), tarih.getMonth() + 1, tarih.getDate()) * 1440 + tarih.getHours() * 60 + tarih.getMinutes();
-  return SOZLER[dakika * 7 % SOZLER.length];
+  const gun = gunNo(tarih.getFullYear(), tarih.getMonth() + 1, tarih.getDate());
+  if (SAATLI[saat]) return SAATLI[saat][gun % SAATLI[saat].length];
+  const dakika = gun * 1440 + tarih.getHours() * 60 + tarih.getMinutes();
+  return SOZLER[dakika * 211 % SOZLER.length];
 }
 
 function isoHafta(y, a, g) {
@@ -108,11 +109,12 @@ if (typeof document !== 'undefined') {
       $('yaprak').textContent = '';
       $('yaprak').append(bas, govde);
     } else {
-      const [soz, kitap, ifade] = cumle(t), p = $('soz'), yer = ifade ? soz.indexOf(ifade) : -1;
+      const [soz, kitap, yazar, ifade] = cumle(t), p = $('soz'), yer = ifade ? soz.indexOf(ifade) : -1;
       $('zaman').textContent = iki(t.getHours()) + ':' + iki(t.getMinutes());
       if (yer < 0) p.textContent = soz;
       else { p.textContent = ''; p.append(soz.slice(0, yer), el('b', ifade), soz.slice(yer + ifade.length)); }
       $('kitap').textContent = kitap;
+      $('yazar').textContent = yazar;
     }
     sigdir();
   }
