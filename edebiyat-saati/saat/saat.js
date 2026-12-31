@@ -77,7 +77,9 @@ if (typeof document !== 'undefined') {
   const $ = id => document.getElementById(id), kok = document.documentElement;
   const gomulu = window.top !== window;
   if (gomulu) kok.classList.add('gomulu');
-  let takvim = false, sonDakika = '', donus, sakin;
+  // ?ekran=takvim: takvim yaprağıyla başlar ve ona döner; ?renk=kagit: kâğıt renkleri
+  const Q = new URLSearchParams(location.search), ILK_TAKVIM = Q.get('ekran') === 'takvim';
+  let takvim = ILK_TAKVIM, sonDakika = '', donus, sakin;
 
   const el = (ad, metin) => Object.assign(document.createElement(ad), { textContent: metin });
 
@@ -130,7 +132,7 @@ if (typeof document !== 'undefined') {
   function cevir() {
     takvim = !takvim;
     clearTimeout(donus);
-    if (takvim) donus = setTimeout(() => { takvim = false; ciz(); }, 60000);
+    if (takvim !== ILK_TAKVIM) donus = setTimeout(() => { takvim = ILK_TAKVIM; ciz(); }, 60000);
     ciz();
   }
 
@@ -168,7 +170,7 @@ if (typeof document !== 'undefined') {
   }
 
   let kayitli; try { kayitli = localStorage.getItem('es-renk'); } catch (e) {}
-  renk(kayitli === 'kagit' && !gomulu);
+  renk(Q.get('renk') === 'kagit' || (kayitli === 'kagit' && !gomulu));
   tik(); uyandir(); acikTut();
   if (document.fonts) document.fonts.ready.then(sigdir);
   setInterval(tik, 1000);
