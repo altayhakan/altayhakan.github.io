@@ -2782,12 +2782,12 @@ a { text-decoration: none !important; }
     </div>
 
     <aside class="atolye will-reveal" aria-labelledby="atolye-t">
-      <div class="ipod ipod--mini"><iframe src="edebiyat-saati/saat/" title="Edebiyat Saati, çalışan sürüm" loading="lazy"></iframe></div>
+      <div class="ipod ipod--mini"><iframe src="edebiyat-saati/saat/?secki=aile" title="Edebiyat Saati, çalışan sürüm" loading="lazy"></iframe></div>
       <div class="atolye__metin">
-        <p class="atolye__k">Atölyeden</p>
+        <p class="atolye__k">Atölyeden · Okumaya bir kapı</p>
         <h3 class="atolye__t" id="atolye-t">Eski iPod’un yeni işi.</h3>
         <p class="atolye__soz">Her dakika kitaplardan bir cümle, her gün bir takvim yaprağı.</p>
-        <p class="atolye__not">Ekrana dokunun, takvim yaprağı açılsın.</p>
+        <p class="atolye__not"><span class="es-dokun">Ekrana dokunun</span><span class="es-tikla">Ekrana tıklayın</span>, takvim yaprağı açılsın.</p>
         <div class="atolye__yol">
           <a class="bd-link" href="edebiyat-saati/saat/">Saati aç <span aria-hidden="true">→</span></a>
           <a class="bd-link" href="/blog#edebiyat-saati" target="_blank" rel="noopener">Nasıl yaptığımın hikâyesi <span aria-hidden="true">↗</span></a>
@@ -2805,7 +2805,9 @@ a { text-decoration: none !important; }
   border-top: 1px solid rgba(29, 23, 21, .22); border-bottom: 1px solid rgba(29, 23, 21, .12); }
 .ipod--mini { --g: 168px; box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #5e1a17, 0 30px 40px -24px rgba(40, 18, 12, .55); }
 .atolye__metin { display: grid; gap: 12px; justify-items: start; }
-.atolye__k { margin: 0; font-family: var(--font-body, inherit); font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #8e3524; }
+.atolye__k { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .015em; color: #8e3524; }
+.es-tikla { display: none; }
+@media (hover: hover) and (pointer: fine) { .es-dokun { display: none; } .es-tikla { display: inline; } }
 .atolye__t { margin: 0; font-family: 'HA Serif', var(--font-display); font-weight: 400; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; color: var(--text-primary); }
 .atolye__soz { margin: 4px 0 0; max-width: 34ch; font-family: 'HA Serif', var(--font-display); font-size: 19px; line-height: 1.45; color: #4a3d38; text-wrap: pretty; }
 .atolye__not { margin: 0; font-size: 14px; color: rgba(29, 23, 21, .62); }

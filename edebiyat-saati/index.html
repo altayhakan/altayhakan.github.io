@@ -95,6 +95,8 @@ h3 { font-size: clamp(24px, 2vw, 29px); font-weight: 400; line-height: 1.2; lett
 }
 @media (max-width: 560px) { .kur { grid-template-columns: 1fr; } .ust nav { gap: 18px; } .wrap { padding-inline: 20px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+.es-tikla { display: none; }
+@media (hover: hover) and (pointer: fine) { .es-dokun { display: none; } .es-tikla { display: inline; } }
 </style>
 </head>
 <body>
@@ -114,7 +116,7 @@ h3 { font-size: clamp(24px, 2vw, 29px); font-weight: 400; line-height: 1.2; lett
       </div>
       <div class="cihaz">
         <div class="ipod"><iframe src="saat/" title="Edebiyat Saati, çalışan sürüm"></iframe></div>
-        <p class="not">Ekrana dokunun, takvim yaprağı açılsın.</p>
+        <p class="not"><span class="es-dokun">Ekrana dokunun</span><span class="es-tikla">Ekrana tıklayın</span>, takvim yaprağı açılsın.</p>
       </div>
     </div>
 
@@ -123,7 +125,7 @@ h3 { font-size: clamp(24px, 2vw, 29px); font-weight: 400; line-height: 1.2; lett
       <div class="duz">
         <p>Eski cihazları atmak yerine başka bir işe dönüştürmek istiyordum, geri dönüşüme benim katkım da bu olsun dedim. Elimdeki iPod touch hâlâ çalışıyordu ama artık standart bir iPod olarak kalmasının anlamı yoktu.</p>
         <p>Edebiyat saatleri, saati içinde o saatin geçtiği bir kitap cümlesiyle söyler. Ben buna duvar takvimlerinin yaprağını ekledim. iPod’da ses tuşuna basınca açılan yaprakta tarihte bugün ne olduğu, günün kelimesi ve halk takvimine göre zemheride mi yoksa hamsinde mi olduğumuz yazıyor.</p>
-        <p>Cümleleri seçerken tek ölçüm vardı: okuyan, o kitaba başlamak istesin. Yalnız umut, sevgi ve dostluk olsun da istemedim. Seçkide korku da var, yalnızlık da.</p>
+        <p>Cümleleri seçerken tek ölçüt vardı: okuyan, o kitaba başlamak istesin. Yalnız umut, sevgi ve dostluk olsun da istemedim. Seçkide korku da var, yalnızlık da.</p>
       </div>
     </section>
   </div>
@@ -160,7 +162,7 @@ h3 { font-size: clamp(24px, 2vw, 29px); font-weight: 400; line-height: 1.2; lett
     <section class="bolum" aria-labelledby="b4">
       <h2 id="b4">Cümleler kimin?</h2>
       <div class="duz">
-        <p>Buradaki saat da iPod’daki seçkiyi kullanıyor. Sabahattin Ali, Stefan Zweig, Tezer Özlü ve John Steinbeck’in de aralarında olduğu 95 yazardan 577 cümle dönüyor, her birinin altında yazarı ve alındığı kitap yazıyor. Birini sevdiyseniz devamı o kitapta.</p>
+        <p>Buradaki saat de iPod’daki seçkiyi, biraz genişletilmiş hâliyle kullanıyor. Sabahattin Ali, Stefan Zweig, Tezer Özlü ve John Steinbeck’in de aralarında olduğu 95 yazardan 577 cümle dönüyor, her birinin altında yazarı ve alındığı kitap yazıyor. Birini sevdiyseniz devamı o kitapta.</p>
         <p>Kitapların kendisi bu sitede yok, saat yalnız kısa alıntılar gösteriyor. Hak sahibiyseniz ve bir cümlenin kaldırılmasını istiyorsanız <a href="/#iletisim">bana yazın</a>, kaldırayım.</p>
       </div>
     </section>
