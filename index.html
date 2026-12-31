@@ -2800,16 +2800,28 @@ a { text-decoration: none !important; }
 .contact .atolye__yol .bd-link { color: #f3d2a8; }
 .contact .ipod--mini { box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #3a0f0c, 0 30px 40px -20px rgba(0, 0, 0, .7); }
 .contact .atolye + .sitefoot, .atolye-wrap + .sitefoot { margin-top: 72px; }
-/* v160 · Yatay iPod: mektubun altındaki boşlukta, aynı cihaz yan çevrilmiş, ekranda günün takvim yaprağı */
-.atolye-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
-.ipod-yatay { justify-self: center; display: grid; justify-items: center; gap: 22px; margin: clamp(88px, 9vw, 128px) 0 0; }
-.ipod--yatay { --h: clamp(200px, 16.5vw, 236px); width: auto; padding: calc(var(--h) * .062) calc(var(--h) * .235); border-radius: calc(var(--h) * .13); transform: rotate(-1.2deg);
+/* v160 · Atölye bandı: solda dikey iPod + metin, sağda aynı iPod yan çevrilmiş (günün takvim yaprağı).
+   İki cihaz aynı ölçekte (--g), aynı yatay eksende; kolonlar üstteki İletişim ızgarasıyla (7fr / 5fr) hizalı,
+   bandın üst ve alt çizgisi tam genişlikte. */
+.atolye-wrap { --g: 216px; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center;
+  margin-top: clamp(88px, 9vw, 128px); padding-block: clamp(40px, 4vw, 56px);
+  border-top: 1px solid rgba(246, 238, 227, .22); border-bottom: 1px solid rgba(246, 238, 227, .12); }
+.contact .atolye { margin: 0; width: auto; padding: 0; border: 0; grid-template-columns: auto minmax(0, 1fr); gap: clamp(32px, 3.4vw, 52px); }
+.contact .ipod--mini { --g: inherit; }
+.ipod-yatay { justify-self: center; position: relative; margin: 0; }
+.contact .ipod--yatay { --g: inherit; }
+.ipod--yatay { --h: var(--g); width: auto; padding: calc(var(--h) * .062) calc(var(--h) * .235); border-radius: calc(var(--h) * .13);
   box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #3a0f0c, 0 30px 40px -20px rgba(0, 0, 0, .7); }
 .ipod--yatay::before { left: calc(var(--h) * .105); top: 50%; width: calc(var(--h) * .03); transform: translateY(-50%); }
 .ipod--yatay::after { left: auto; right: calc(var(--h) * .045); bottom: auto; top: 50%; width: calc(var(--h) * .15); transform: translateY(-50%); }
 .ipod--yatay iframe { width: calc(var(--h) * .876 * 568 / 320); height: calc(var(--h) * .876); aspect-ratio: auto; }
-.ipod-yatay figcaption { margin: 0; font-size: 14px; color: rgba(246, 238, 227, .6); }
-@media (max-width: 1100px) { .atolye-wrap { grid-template-columns: minmax(0, 1fr); } .ipod-yatay { display: none; } }
+.ipod-yatay figcaption { position: absolute; left: 0; right: 0; top: calc(100% + 22px); text-align: center; margin: 0; font-size: 14px; color: rgba(246, 238, 227, .6); }
+@media (max-width: 1280px) { .atolye-wrap { --g: 188px; } }
+@media (max-width: 1100px) {
+  .atolye-wrap { grid-template-columns: minmax(0, 1fr); --g: 168px; }
+  .ipod-yatay { display: none; }
+}
+@media (max-width: 620px) { .atolye-wrap { --g: 124px; padding-block: 24px; margin-top: 64px; } .contact .atolye { grid-template-columns: 124px minmax(0, 1fr); gap: 22px; } }
 .ipod--mini { --g: 168px; box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #5e1a17, 0 30px 40px -24px rgba(40, 18, 12, .55); }
 .atolye__metin { display: grid; gap: 12px; justify-items: start; }
 .atolye__k { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .015em; color: #8e3524; }
