@@ -2800,43 +2800,16 @@ a { text-decoration: none !important; }
 .contact .atolye__yol .bd-link { color: #f3d2a8; }
 .contact .ipod--mini { box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #3a0f0c, 0 30px 40px -20px rgba(0, 0, 0, .7); }
 .contact .atolye + .sitefoot, .atolye-wrap + .sitefoot { margin-top: 72px; }
-/* v160 · Maarif takvimi yaprağı: mektubun altındaki boşlukta, günün yaprağı (veri saatin iframe'inden) */
-.atolye-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: end; }
-.ym { justify-self: center; display: grid; justify-items: center; width: min(100%, 300px); margin-bottom: 8px; padding: 22px 26px 20px; color: #2a211c; text-decoration: none;
-  background: #f1e7d3 url(assets/desk/mektup-kagit.webp) center / cover; border-radius: 2px; transform: rotate(1.4deg);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .5) inset, 0 26px 40px -22px rgba(0, 0, 0, .75), 0 6px 14px -8px rgba(0, 0, 0, .5);
-  opacity: 0; transition: opacity .8s ease, transform .5s var(--ease-out, ease); position: relative; }
-.ym::before { content: ""; position: absolute; left: 14px; right: 14px; top: 7px; height: 6px; background: radial-gradient(circle, rgba(58, 15, 12, .55) 1.6px, transparent 2.2px) 0 50% / 12px 6px repeat-x; opacity: .55; }
-.ym.is-ready { opacity: 1; }
-.ym:hover { transform: rotate(.4deg) translateY(-3px); }
-.ym:focus-visible { outline: 2px solid #f3d2a8; outline-offset: 6px; }
-.ym__ust { display: flex; justify-content: space-between; width: 100%; padding-bottom: 6px; border-bottom: 1px solid rgba(94, 26, 23, .35); font-size: 12px; font-weight: 500; letter-spacing: .04em; color: #6b4630; }
-.ym__ay { color: #8f2219; }
-.ym__gun { margin: 6px 0 0; font-family: 'HA Serif', var(--font-display); font-weight: 600; font-size: 104px; line-height: .95; letter-spacing: -.04em; color: #8f2219; font-variant-numeric: lining-nums; }
-.ym__gunadi { font-family: 'HA Serif', var(--font-display); font-size: 21px; color: #2a211c; }
-.ym__sayim { margin-top: 2px; font-size: 11px; letter-spacing: .03em; color: rgba(42, 33, 28, .6); }
-.ym__bloklar { display: grid; gap: 10px; width: 100%; margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(94, 26, 23, .25); text-align: left; }
-.ym__bloklar small { display: block; font-size: 11px; letter-spacing: .03em; color: #8e3524; }
-.ym__bloklar b { display: block; font-family: 'HA Serif', var(--font-display); font-weight: 600; font-size: 17px; line-height: 1.2; color: #2a211c; }
-.ym__bloklar span { display: block; font-size: 13px; line-height: 1.45; color: rgba(42, 33, 28, .82); }
-.ym__alt { margin-top: 14px; font-size: 11px; letter-spacing: .03em; color: rgba(107, 70, 48, .75); }
-/* masaüstü: yatay yaprak, solda gün, sağda üç blok */
-@media (min-width: 1101px) {
-  .ym { width: min(100%, 580px); grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr auto; column-gap: 26px; justify-items: stretch; align-self: center; padding: 24px 28px 18px; transform: rotate(-1deg); }
-  .ym:hover { transform: rotate(-.4deg) translateY(-3px); }
-  .ym__ust { grid-column: 1; grid-row: 1; }
-  .ym__gun { grid-column: 1; grid-row: 2; text-align: center; font-size: 118px; margin-top: 10px; }
-  .ym__gunadi { grid-column: 1; grid-row: 3; text-align: center; }
-  .ym__sayim { grid-column: 1; grid-row: 4; text-align: center; align-self: start; margin-top: 4px; }
-  .ym__bloklar { grid-column: 2; grid-row: 1 / 5; margin: 0; padding: 0 0 0 26px; border-top: 0; border-left: 1px solid rgba(94, 26, 23, .25); align-content: center; gap: 12px; }
-  .ym__alt { grid-column: 1 / -1; grid-row: 5; justify-self: end; margin-top: 12px; }
-}
-/* tek sütunlu ekranlarda boşluk yok: yaprak yalnız masaüstünde */
-@media (max-width: 1100px) {
-  .atolye-wrap { grid-template-columns: minmax(0, 1fr); }
-  .ym { display: none !important; }
-}
-@media (prefers-reduced-motion: reduce) { .ym { transition: none; } }
+/* v160 · Yatay iPod: mektubun altındaki boşlukta, aynı cihaz yan çevrilmiş, ekranda günün takvim yaprağı */
+.atolye-wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: center; }
+.ipod-yatay { justify-self: center; display: grid; justify-items: center; gap: 22px; margin: clamp(88px, 9vw, 128px) 0 0; }
+.ipod--yatay { --h: clamp(200px, 16.5vw, 236px); width: auto; padding: calc(var(--h) * .062) calc(var(--h) * .235); border-radius: calc(var(--h) * .13); transform: rotate(-1.2deg);
+  box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #3a0f0c, 0 30px 40px -20px rgba(0, 0, 0, .7); }
+.ipod--yatay::before { left: calc(var(--h) * .105); top: 50%; width: calc(var(--h) * .03); transform: translateY(-50%); }
+.ipod--yatay::after { left: auto; right: calc(var(--h) * .045); bottom: auto; top: 50%; width: calc(var(--h) * .15); transform: translateY(-50%); }
+.ipod--yatay iframe { width: calc(var(--h) * .876 * 568 / 320); height: calc(var(--h) * .876); aspect-ratio: auto; }
+.ipod-yatay figcaption { margin: 0; font-size: 14px; color: rgba(246, 238, 227, .6); }
+@media (max-width: 1100px) { .atolye-wrap { grid-template-columns: minmax(0, 1fr); } .ipod-yatay { display: none; } }
 .ipod--mini { --g: 168px; box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #5e1a17, 0 30px 40px -24px rgba(40, 18, 12, .55); }
 .atolye__metin { display: grid; gap: 12px; justify-items: start; }
 .atolye__k { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .015em; color: #8e3524; }
@@ -3103,14 +3076,10 @@ a { text-decoration: none !important; }
         </div>
       </div>
     </aside>
-    <a class="ym" href="/edebiyat-saati/" hidden aria-label="Bugünün takvim yaprağı: Edebiyat Saati'nin hikâyesine git">
-      <span class="ym__ust"><span class="ym__yil"></span><span class="ym__ay"></span></span>
-      <strong class="ym__gun"></strong>
-      <span class="ym__gunadi"></span>
-      <span class="ym__sayim"></span>
-      <span class="ym__bloklar"></span>
-      <span class="ym__alt">Edebiyat Saati · takvim yaprağı</span>
-    </a>
+    <figure class="ipod-yatay will-reveal" style="--d:140ms">
+      <div class="ipod ipod--yatay"><iframe src="edebiyat-saati/saat/?secki=aile&amp;ekran=takvim" title="Edebiyat Saati, günün takvim yaprağı" loading="lazy"></iframe></div>
+      <figcaption>Aynı iPod, yan çevrilince: günün takvim yaprağı.</figcaption>
+    </figure>
   </div>
   <footer class="sitefoot"><div class="wrap"><span>© 2026 Hakan Altay · Van</span><span class="sitefoot__legal"><button class="pv-link" type="button" data-pv-open>Gizlilik ve Veri Politikası</button><a class="bd-link" href="#top" style="font-size:12px">Başa dön ↑</a></span></div></footer>
 <dialog class="pv" id="gizlilik" aria-labelledby="pv-title">
@@ -3133,29 +3102,6 @@ a { text-decoration: none !important; }
 
 </section>
 
-<script>
-/* v160 · Maarif yaprağı: veriyi aynı kökenli saat iframe'inden al (ek indirme yok) */
-(() => {
-  const ym = document.querySelector('.ym'), ifr = document.querySelector('.atolye iframe');
-  if (!ym || !ifr) return;
-  const yaz = (sec, t) => { ym.querySelector(sec).textContent = t; };
-  function doldur() {
-    let w; try { w = ifr.contentWindow; } catch (e) { return; }
-    if (!w || typeof w.yaprakVerisi !== 'function') return;
-    const t = new Date(), v = w.yaprakVerisi(t);
-    yaz('.ym__yil', String(t.getFullYear())); yaz('.ym__ay', v.ay); yaz('.ym__gun', String(v.gun));
-    yaz('.ym__gunadi', v.haftaGunu); yaz('.ym__sayim', v.sayim.join(' · '));
-    const kap = ym.querySelector('.ym__bloklar'); kap.textContent = '';
-    for (const [k, b, m] of v.bloklar) {
-      const d = document.createElement('span'), s = document.createElement('small'), h = document.createElement('b'), p = document.createElement('span');
-      s.textContent = k; h.textContent = b; p.textContent = m; d.append(s, h, p); kap.append(d);
-    }
-    ym.hidden = false; requestAnimationFrame(() => ym.classList.add('is-ready'));
-  }
-  ifr.addEventListener('load', () => setTimeout(doldur, 50));
-  doldur();
-})();
-</script>
 <script>
 /* Kaydırınca belirme + zaman çizelgesi omurgasının dolması */
 (function () {
