@@ -2716,6 +2716,7 @@ body { background: var(--surface-muted, #e9e0cf); }
       <li><a href="#liderlik">Saha</a></li>
       <li><a href="#akademi">Atölye</a></li>
       <li><a href="#muzik">Müzik</a></li>
+      <li><a href="#edebiyat-saati">Saat</a></li>
       <li><a href="/">Ana sayfa</a></li>
     </ul>
   </nav>
@@ -2733,6 +2734,7 @@ body { background: var(--surface-muted, #e9e0cf); }
       <li><a href="#liderlik"><span class="btoc__no">04</span><span class="btoc__k">Formatörlük · Tuşba Buluşmaları</span><span class="btoc__t">Öğretmenden öğretmene, sınıftan sahaya.</span></a></li>
       <li><a href="#akademi"><span class="btoc__no">05</span><span class="btoc__k">Atölyeler ve Akademi</span><span class="btoc__t">Sınıftan atölyeye, atölyeden yayına.</span></a></li>
       <li><a href="#muzik"><span class="btoc__no">06</span><span class="btoc__k">Müzik ve Ses</span><span class="btoc__t">Sesin içinde bir anlam arayışı.</span></a></li>
+      <li><a href="#edebiyat-saati"><span class="btoc__no">07</span><span class="btoc__k">Atölyeden · Edebiyat Saati</span><span class="btoc__t">Eski iPod’un yeni işi.</span></a></li>
     </ol>
   </div>
 </header>
@@ -3258,6 +3260,51 @@ body { background: var(--surface-muted, #e9e0cf); }
 </section>
 
 
+<link rel="stylesheet" href="/edebiyat-saati/ipod.css">
+<style id="v159-blog-es">
+.es-tikla { display: none; }
+@media (hover: hover) and (pointer: fine) { .es-dokun { display: none; } .es-tikla { display: inline; } }
+/* v157 · Edebiyat Saati */
+#edebiyat-saati { padding-top: clamp(96px, 10vw, 140px); }
+.es { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-8); align-items: center; }
+.es__cihaz { display: grid; justify-items: start; gap: 26px; padding-left: 5px; }
+.es__not { margin: 0; width: min(300px, 74vw); text-align: center; font-family: 'HA Serif', var(--font-display); font-style: italic; font-size: 16px; color: rgba(29, 23, 21, .74); }
+.es__metin { display: grid; gap: 30px; justify-items: start; }
+.es__soz { margin: 0; max-width: 24ch; font-family: 'HA Serif', var(--font-display); font-size: clamp(27px, 2.7vw, 38px); line-height: 1.24; color: var(--text-primary); text-wrap: pretty; }
+.es__metin p:not(.es__soz) { margin: 0; max-width: 56ch; font-size: 17px; line-height: 1.75; color: #4a3d38; text-wrap: pretty; }
+.es__yol { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.es__yol .bd-link { padding-block: 12px; color: var(--surface-strong); }
+@media (max-width: 760px) {
+  #edebiyat-saati { padding-top: 48px; }
+  .es { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+  .es__cihaz { justify-items: center; padding: 0; }
+}
+</style>
+<section class="section" id="edebiyat-saati" aria-labelledby="es-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="kicker">Atölyeden · Edebiyat Saati</p>
+      <div class="section-head__text">
+        <h2 class="section-title will-reveal" id="es-title">Eski iPod’un yeni işi.</h2>
+      </div>
+    </header>
+    <div class="es">
+      <div class="es__cihaz will-reveal">
+        <div class="ipod"><iframe src="/edebiyat-saati/saat/?secki=aile" title="Edebiyat Saati, çalışan sürüm" loading="lazy"></iframe></div>
+        <p class="es__not"><span class="es-dokun">Ekrana dokunun</span><span class="es-tikla">Ekrana tıklayın</span>, takvim yaprağı açılsın.</p>
+      </div>
+      <div class="es__metin will-reveal" style="--d:120ms">
+        <p class="es__soz">Her dakika kitaplardan bir cümle, her gün bir takvim yaprağı.</p>
+        <p>2012’de çıkan bir iPod touch’ı atmak yerine Claude ile edebiyat saatine çevirdim. Yanındaki takvimde tarihte bugün, günün kelimesi, bir de zemheriden cemreye halk takvimi var.</p>
+        <p>Buradaki saat gerçekten çalışıyor. Telefonunuza da ekleyebilirsiniz, bir kez açıldıktan sonra internet istemiyor.</p>
+        <div class="es__yol">
+          <a class="bd-btn bd-btn--primary" href="/edebiyat-saati/saat/">Saati aç <span class="bd-btn__arrow" aria-hidden="true">→</span></a>
+          <a class="bd-link" href="/edebiyat-saati/">Nasıl yaptığımın hikâyesi</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 <footer class="blogfoot"><div class="wrap"><span>© 2026 Hakan Altay · Van</span><span><a class="bd-link" href="/#iletisim">Bir satır bırakın</a> · <a class="bd-link" href="/">Ana sayfa</a></span></div></footer>
 

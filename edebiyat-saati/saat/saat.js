@@ -6,13 +6,21 @@ const iki = n => String(n).padStart(2, '0');
 // Gün farkları UTC gece yarısından hesaplanır, yaz saati geçişi bozmaz
 const gunNo = (y, a, g) => Date.UTC(y, a - 1, g) / GUN_MS;
 
+// ?secki=aile: ana sayfa ve Blog'daki küçük saat için çocuğa ve aileye uygun alt seçki (veri.js'e dokunmaz)
+const AILE_DISI = /(aşk|âşık|aşık|sevgili|öp|seviş|yatak|beden|ten[iı]|çıplak|arzu|şehvet|fahişe|kadın|erkek|evlen|kocası|karısı|ölüm|öl[dmeüu]|ölü|intihar|mezar|cenaze|kan[ıl ]|kanlı|öldür|cinayet|katil|vur[du]|silah|savaş|asker|top ses|yara|çarmıh|son nefes|korku|kork|dehşet|nefret|kin|öfke|yasak|hapis|zindan|cezaevi|polis|işkence|darbe|devrim|siyas|faşi|komün|tanrı|allah|şeytan|cehennem|günah|din[ ie]|içki|şarap|rakı|bira|sarhoş|sigara|uyuşt|delir|deli[ ,.]|çılgın|umutsuz|keder|acı çek|yalnızlık|yalnız|ağla|gözyaş|intikam|yalan|aldat|ihanet|kötülük|hiçlik|boşluk|anlamsız|cesed|leş|çürü|hastalık|gece yarısı|geceyarısı|yoksul|aç kal|açlık|dilen)/i;
+const AILE_DISI_YAZAR = /(Bataille|Beauvoir|Bukowski|Sade|Nietzsche|Cioran|Schopenhauer)/;
+const aileye = c => !AILE_DISI.test(c[0]) && !AILE_DISI_YAZAR.test(c[1] + ' ' + c[2]);
+const AILE = typeof location !== 'undefined' && new URLSearchParams(location.search).get('secki') === 'aile';
+const HAVUZ = AILE ? SOZLER.filter(aileye) : SOZLER;
+const SAAT_HAVUZ = AILE ? Object.fromEntries(Object.entries(SAATLI).map(([k, v]) => [k, v.filter(aileye)]).filter(([, v]) => v.length)) : SAATLI;
+
 /** [cümle, kitap, yazar, saat ifadesi?]; içinde saat geçen cümle kendi dakikasında, ötekiler kalan dakikalarda döner. */
 function cumle(tarih) {
   const saat = iki(tarih.getHours()) + ':' + iki(tarih.getMinutes());
   const gun = gunNo(tarih.getFullYear(), tarih.getMonth() + 1, tarih.getDate());
-  if (SAATLI[saat]) return SAATLI[saat][gun % SAATLI[saat].length];
+  if (SAAT_HAVUZ[saat]) return SAAT_HAVUZ[saat][gun % SAAT_HAVUZ[saat].length];
   const dakika = gun * 1440 + tarih.getHours() * 60 + tarih.getMinutes();
-  return SOZLER[dakika * 211 % SOZLER.length];
+  return HAVUZ[dakika * 211 % HAVUZ.length];
 }
 
 function isoHafta(y, a, g) {

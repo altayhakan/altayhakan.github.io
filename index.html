@@ -2780,8 +2780,48 @@ a { text-decoration: none !important; }
 <li class="will-reveal" style="--d:330ms"><article class="pt" style="--c:#9a4b37"><div class="pt__head"><span class="pt__no">04</span><span class="pt__icon"><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="16" y="6" width="12" height="20" rx="6"/><path d="M11 21a11 11 0 0 0 22 0"/><path d="M22 32v6M16 38h12"/><path d="M16 14h4M16 19h4"/></svg></span></div><p class="pt__meta">Müzik · Kültür</p><h3 class="pt__title">Müzisyen</h3><p class="pt__desc">Podcast’te soruları soruyor, stüdyoda gitar, davul ve vokalle cevabını arıyorum.</p><p class="pt__foot"><span>Kaydedenler Kulübü</span><span class="pt__sep" aria-hidden="true">·</span><span>Kozmik Kalıntılar</span></p></article></li>
 </ul>
     </div>
+
+    <aside class="atolye will-reveal" aria-labelledby="atolye-t">
+      <div class="ipod ipod--mini"><iframe src="edebiyat-saati/saat/?secki=aile" title="Edebiyat Saati, çalışan sürüm" loading="lazy"></iframe></div>
+      <div class="atolye__metin">
+        <p class="atolye__k">Atölyeden · Okumaya bir kapı</p>
+        <h3 class="atolye__t" id="atolye-t">Eski iPod’un yeni işi.</h3>
+        <p class="atolye__soz">Her dakika kitaplardan bir cümle, her gün bir takvim yaprağı.</p>
+        <p class="atolye__not"><span class="es-dokun">Ekrana dokunun</span><span class="es-tikla">Ekrana tıklayın</span>, takvim yaprağı açılsın.</p>
+        <div class="atolye__yol">
+          <a class="bd-link" href="edebiyat-saati/saat/">Saati aç <span aria-hidden="true">→</span></a>
+          <a class="bd-link" href="/blog#edebiyat-saati" target="_blank" rel="noopener">Nasıl yaptığımın hikâyesi <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </aside>
   </div>
 </section>
+
+<link rel="stylesheet" href="edebiyat-saati/ipod.css">
+<style id="v159-atolye">
+/* v159 · Atölyeden: Edebiyat Saati, Hakkımda'nın sonunda numarasız kart */
+.atolye { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 56px);
+  margin: clamp(72px, 8vw, 112px) 0 0 auto; width: min(100%, 760px); padding: clamp(28px, 3vw, 40px) 0;
+  border-top: 1px solid rgba(29, 23, 21, .22); border-bottom: 1px solid rgba(29, 23, 21, .12); }
+.ipod--mini { --g: 168px; box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #5e1a17, 0 30px 40px -24px rgba(40, 18, 12, .55); }
+.atolye__metin { display: grid; gap: 12px; justify-items: start; }
+.atolye__k { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .015em; color: #8e3524; }
+.es-tikla { display: none; }
+@media (hover: hover) and (pointer: fine) { .es-dokun { display: none; } .es-tikla { display: inline; } }
+.atolye__t { margin: 0; font-family: 'HA Serif', var(--font-display); font-weight: 400; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.1; color: var(--text-primary); }
+.atolye__soz { margin: 4px 0 0; max-width: 34ch; font-family: 'HA Serif', var(--font-display); font-size: 19px; line-height: 1.45; color: #4a3d38; text-wrap: pretty; }
+.atolye__not { margin: 0; font-size: 14px; color: rgba(29, 23, 21, .62); }
+.atolye__yol { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 6px; }
+.atolye__yol .bd-link { padding-block: 10px; color: var(--surface-strong); }
+.atolye__yol .bd-link span { margin-left: .3em; }
+@media (max-width: 620px) {
+  .atolye { grid-template-columns: 124px minmax(0, 1fr); gap: 22px; margin-top: 64px; padding: 24px 0; }
+  .ipod--mini { --g: 124px; }
+  .atolye__t { font-size: 24px; }
+  .atolye__soz { font-size: 17px; }
+  .atolye__yol { flex-direction: column; gap: 0; }
+}
+</style>
 
 <section class="section showcase" id="projeler" aria-labelledby="proj-title">
   <div class="showcase__bg" aria-hidden="true"></div>
@@ -2976,56 +3016,12 @@ a { text-decoration: none !important; }
   </div>
 </section>
 
-<link rel="stylesheet" href="edebiyat-saati/ipod.css">
-<style>
-/* v157 · Edebiyat Saati */
-#edebiyat-saati { padding-top: 72px; }
-.es { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-8); align-items: center; }
-.es__cihaz { display: grid; justify-items: start; gap: 26px; padding-left: 5px; }
-.es__not { margin: 0; width: min(300px, 74vw); text-align: center; font-family: 'HA Serif', var(--font-display); font-style: italic; font-size: 16px; color: rgba(29, 23, 21, .74); }
-.es__metin { display: grid; gap: 30px; justify-items: start; }
-.es__soz { margin: 0; max-width: 24ch; font-family: 'HA Serif', var(--font-display); font-size: clamp(27px, 2.7vw, 38px); line-height: 1.24; color: var(--text-primary); text-wrap: pretty; }
-.es__metin p:not(.es__soz) { margin: 0; max-width: 56ch; font-size: 17px; line-height: 1.75; color: #4a3d38; text-wrap: pretty; }
-.es__yol { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
-.es__yol .bd-link { padding-block: 12px; color: var(--surface-strong); }
-@media (max-width: 760px) {
-  #edebiyat-saati { padding-top: 48px; }
-  .es { grid-template-columns: minmax(0, 1fr); gap: 48px; }
-  .es__cihaz { justify-items: center; padding: 0; }
-}
-</style>
-<section class="section" id="edebiyat-saati" aria-labelledby="es-title">
-  <div class="wrap">
-    <header class="section-head">
-      <p class="kicker"><span class="kno" aria-hidden="true">04</span>Edebiyat Saati</p>
-      <div class="section-head__text">
-        <h2 class="section-title will-reveal" id="es-title">Eski iPod’un yeni işi.</h2>
-      </div>
-    </header>
-    <div class="es">
-      <div class="es__cihaz will-reveal">
-        <div class="ipod"><iframe src="edebiyat-saati/saat/" title="Edebiyat Saati, çalışan sürüm" loading="lazy"></iframe></div>
-        <p class="es__not">Ekrana dokunun, takvim yaprağı açılsın.</p>
-      </div>
-      <div class="es__metin will-reveal" style="--d:120ms">
-        <p class="es__soz">Her dakika kitaplardan bir cümle, her gün bir takvim yaprağı.</p>
-        <p>2012’de çıkan bir iPod touch’ı atmak yerine Claude ile edebiyat saatine çevirdim. Yanındaki takvimde tarihte bugün, günün kelimesi, bir de zemheriden cemreye halk takvimi var.</p>
-        <p>Buradaki saat gerçekten çalışıyor. Telefonunuza da ekleyebilirsiniz, bir kez açıldıktan sonra internet istemiyor.</p>
-        <div class="es__yol">
-          <a class="bd-btn bd-btn--primary" href="edebiyat-saati/saat/">Saati aç <span class="bd-btn__arrow" aria-hidden="true">→</span></a>
-          <a class="bd-link" href="edebiyat-saati/">Nasıl yaptığımın hikâyesi</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section class="contact" id="iletisim" aria-labelledby="contact-title">
   <div class="contact__bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="contact__grid">
       <div class="contact__lead">
-        <p class="kicker"><span class="kno" aria-hidden="true">05</span>İletişim</p>
+        <p class="kicker"><span class="kno" aria-hidden="true">04</span>İletişim</p>
         <h2 class="contact__title will-reveal" id="contact-title">Birlikte <em>öğrenelim.</em></h2>
         <div class="contact__row will-reveal" style="--d:120ms">
           <p class="contact__note">Bir şehir oyunu, bir atölye ya da sadece bir sohbet için. Her yeni soru, yeni bir ders.</p>
