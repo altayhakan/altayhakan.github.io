@@ -2781,19 +2781,6 @@ a { text-decoration: none !important; }
 </ul>
     </div>
 
-    <aside class="atolye will-reveal" aria-labelledby="atolye-t">
-      <div class="ipod ipod--mini"><iframe src="edebiyat-saati/saat/?secki=aile" title="Edebiyat Saati, çalışan sürüm" loading="lazy"></iframe></div>
-      <div class="atolye__metin">
-        <p class="atolye__k">Atölyeden · Okumaya bir kapı</p>
-        <h3 class="atolye__t" id="atolye-t">Eski iPod’un yeni işi.</h3>
-        <p class="atolye__soz">Her dakika kitaplardan bir cümle, her gün bir takvim yaprağı.</p>
-        <p class="atolye__not"><span class="es-dokun">Ekrana dokunun</span><span class="es-tikla">Ekrana tıklayın</span>, takvim yaprağı açılsın.</p>
-        <div class="atolye__yol">
-          <a class="bd-link" href="edebiyat-saati/saat/">Saati aç <span aria-hidden="true">→</span></a>
-          <a class="bd-link" href="/blog#edebiyat-saati" target="_blank" rel="noopener">Nasıl yaptığımın hikâyesi <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </aside>
   </div>
 </section>
 
@@ -2803,6 +2790,16 @@ a { text-decoration: none !important; }
 .atolye { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: clamp(28px, 4vw, 56px);
   margin: clamp(72px, 8vw, 112px) 0 0 auto; width: min(100%, 760px); padding: clamp(28px, 3vw, 40px) 0;
   border-top: 1px solid rgba(29, 23, 21, .22); border-bottom: 1px solid rgba(29, 23, 21, .12); }
+/* v159c · kart sayfanın en altında: İletişim formundan sonra, künyenin üstünde (koyu zemin) */
+.atolye-wrap { position: relative; z-index: 1; }
+.contact .atolye { margin: clamp(88px, 9vw, 128px) 0 0; width: min(100%, 760px); border-top-color: rgba(246, 238, 227, .22); border-bottom-color: rgba(246, 238, 227, .12); }
+.contact .atolye__k { color: #e7b98a; }
+.contact .atolye__t { color: #f6eee3; }
+.contact .atolye__soz { color: rgba(246, 238, 227, .82); }
+.contact .atolye__not { color: rgba(246, 238, 227, .6); }
+.contact .atolye__yol .bd-link { color: #f3d2a8; }
+.contact .ipod--mini { box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #3a0f0c, 0 30px 40px -20px rgba(0, 0, 0, .7); }
+.contact .atolye + .sitefoot, .atolye-wrap + .sitefoot { margin-top: 72px; }
 .ipod--mini { --g: 168px; box-shadow: 0 0 0 1px #f6eee3, 0 0 0 3px #8f2219, 0 0 0 4px #5e1a17, 0 30px 40px -24px rgba(40, 18, 12, .55); }
 .atolye__metin { display: grid; gap: 12px; justify-items: start; }
 .atolye__k { margin: 0; font-size: 13px; font-weight: 500; letter-spacing: .015em; color: #8e3524; }
@@ -3054,6 +3051,21 @@ a { text-decoration: none !important; }
         <p class="mektup__legal">Mesajınız yalnızca size yanıt vermek için kullanılır. <button class="pv-link" type="button" data-pv-open>Gizlilik ve Veri Politikası</button></p>
       </form></div>
     </div>
+  </div>
+  <div class="wrap atolye-wrap">
+    <aside class="atolye will-reveal" aria-labelledby="atolye-t">
+      <div class="ipod ipod--mini"><iframe src="edebiyat-saati/saat/?secki=aile" title="Edebiyat Saati, çalışan sürüm" loading="lazy"></iframe></div>
+      <div class="atolye__metin">
+        <p class="atolye__k">Atölyeden · Okumaya bir kapı</p>
+        <h3 class="atolye__t" id="atolye-t">Eski iPod’un yeni işi.</h3>
+        <p class="atolye__soz">Her dakika kitaplardan bir cümle, her gün bir takvim yaprağı.</p>
+        <p class="atolye__not"><span class="es-dokun">Ekrana dokunun</span><span class="es-tikla">Ekrana tıklayın</span>, takvim yaprağı açılsın.</p>
+        <div class="atolye__yol">
+          <a class="bd-link" href="edebiyat-saati/saat/">Saati aç <span aria-hidden="true">→</span></a>
+          <a class="bd-link" href="/blog#edebiyat-saati" target="_blank" rel="noopener">Nasıl yaptığımın hikâyesi <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </aside>
   </div>
   <footer class="sitefoot"><div class="wrap"><span>© 2026 Hakan Altay · Van</span><span class="sitefoot__legal"><button class="pv-link" type="button" data-pv-open>Gizlilik ve Veri Politikası</button><a class="bd-link" href="#top" style="font-size:12px">Başa dön ↑</a></span></div></footer>
 <dialog class="pv" id="gizlilik" aria-labelledby="pv-title">
